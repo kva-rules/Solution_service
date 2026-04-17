@@ -1,27 +1,27 @@
 server:
-  port: 8083
+  port: 8084
 
 spring:
   application:
     name: solution-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/solution_service_db
+    url: jdbc:postgresql://postgres-solution:5432/solution_db
     username: postgres
-    password: root
+    password: postgres
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: kafka:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -35,11 +35,10 @@ spring:
       properties:
         spring.json.trusted.packages: "*"
 
-app:
-  jwt:
-    secret: ${JWT_SECRET:mySecretKeyForJWTTokenGenerationAndValidation12345678901234567890}
-    expiration: 86400000
+jwt:
+  secret: myVerySecretKeyForJWTThatIsLongEnoughForHS512Signature
 
+app:
   kafka:
     topics:
       solution-created: solution.created

@@ -2,7 +2,9 @@ package com.cognizant.Solution_service.kafka;
 
 import com.cognizant.Solution_service.domain.Solution;
 import com.cognizant.Solution_service.domain.SolutionComment;
+import com.cognizant.Solution_service.domain.SolutionContributor;
 import com.cognizant.Solution_service.domain.SolutionVote;
+import com.library.common.event.SolutionApprovedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,6 +12,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
@@ -18,6 +21,7 @@ import java.util.stream.Collectors;
 public class SolutionEventProducer {
 
     private final KafkaTemplate<String, SolutionEvent> kafkaTemplate;
+    private final KafkaTemplate<String, Object> genericKafkaTemplate;
 
     @Value("${app.kafka.topics.solution-created}")
     private String solutionCreatedTopic;
@@ -52,6 +56,23 @@ public class SolutionEventProducer {
     public void publishSolutionApproved(Solution solution) {
         SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_APPROVED);
         sendEvent(solutionApprovedTopic, event);
+        
+        // Also publish SolutionApprovedEvent from common library for cross-service consumption
+        List<Long> contributorIds = solution.getContributors() != null
+                ? solution.getContributors().stream()
+                        .map(c -> c.getUserId().getMostSignificantBits())
+                        .collect(Collectors.toList())
+                : List.of();
+        
+        SolutionApprovedEvent commonEvent = SolutionApprovedEvent.builder()
+                .solutionId(solution.getSolutionId().getMostSignificantBits())
+                .ticketId(solution.getTicketId() != null ? Long.parseLong(solution.getTicketId().replaceAll("[^0-9]", "").substring(0, Math.min(18, solution.getTicketId().replaceAll("[^0-9]", "").length()))) : null)
+                .contributorIds(contributorIds)
+                .difficulty("MEDIUM") // Default difficulty, should be fetched from ticket
+                .solutionText(solution.getSolutionContent())
+                .build();
+        
+        genericKafkaTemplate.send("solution.approved", commonEvent);
         log.info("Published solution.approved event for solution: {}", solution.getSolutionId());
     }
 
