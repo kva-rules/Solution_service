@@ -1,34 +1,48 @@
 package com.cognizant.Solution_service.domain;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
-@Entity(name = "solution_versions")
+@Entity
+@Table(name = "solution_versions")
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class SolutionVersion {
 
     @Id
-    @GeneratedValue
-    @Column(name = "versionId", updatable = false, nullable = false)
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "version_id", updatable = false, nullable = false)
     private UUID versionId;
 
-    @JoinColumn(name = "solutionId", referencedColumnName = "solutionId", nullable = false)
-    private UUID solutionId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "solution_id", nullable = false)
+    private Solution solution;
 
-    @Column(nullable = false)
-    private int versionNumber;
+    @Column(name = "version_number", nullable = false)
+    private Integer versionNumber;
 
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
     @Column(nullable = false)
-    private String editedBy;
+    private String title;
+
+    @Column(name = "edited_by", nullable = false)
+    private UUID editedBy;
+
+    @Column(name = "change_summary")
+    private String changeSummary;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
-    private Date createdAt;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 }
