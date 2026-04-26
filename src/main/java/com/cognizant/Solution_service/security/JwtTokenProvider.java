@@ -40,16 +40,22 @@ public class JwtTokenProvider {
     }
 
     public UserPrincipal getUserFromToken(String token) {
+        // auth-service issues tokens shaped like:
+        //   sub          = email (e.g. "admin1@demo.local")
+        //   authUserId   = UUID string (canonical user id)
+        //   userId       = numeric long (auth-side, may be 0 before user-service profile exists)
+        //   roles        = list of "ROLE_X" strings
         Claims claims = Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
 
-        UUID userId = UUID.fromString(claims.getSubject());
-        String email = claims.get("email", String.class);
+        String email = claims.getSubject();                                // sub == email
+        String authUserIdStr = claims.get("authUserId", String.class);     // canonical UUID
+        UUID userId = (authUserIdStr != null) ? UUID.fromString(authUserIdStr) : null;
         @SuppressWarnings("unchecked")
-        List<String> roles = claims.get("roles", List.class);
+        List<String> roles = (List<String>) claims.getOrDefault("roles", List.of());
 
         return UserPrincipal.builder()
                 .userId(userId)

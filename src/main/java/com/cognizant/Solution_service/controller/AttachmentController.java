@@ -6,6 +6,9 @@ import com.cognizant.Solution_service.dto.response.AttachmentResponseDTO;
 import com.cognizant.Solution_service.security.CurrentUser;
 import com.cognizant.Solution_service.service.AttachmentService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,16 +25,24 @@ import java.util.UUID;
 @RequestMapping("/api/solutions/{solutionId}/attachments")
 @RequiredArgsConstructor
 @Slf4j
-@Tag(name = "Attachment", description = "Attachment management APIs")
+@Tag(name = "Solution Attachments", description = "File attachments on solutions")
 public class AttachmentController {
 
     private final AttachmentService attachmentService;
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ENGINEER', 'MANAGER', 'ADMIN')")
-    @Operation(summary = "Add an attachment to a solution")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Add an attachment", description = "Adds a file attachment to a solution")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "Attachment added"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Forbidden"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Solution not found")
+    })
     public ResponseEntity<ApiResponse<AttachmentResponseDTO>> addAttachment(
-            @PathVariable UUID solutionId,
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId,
             @Valid @RequestBody AttachmentRequestDTO request,
             @CurrentUser UUID userId) {
         log.info("Adding attachment to solution: {}", solutionId);
@@ -42,9 +53,15 @@ public class AttachmentController {
     }
 
     @GetMapping
-    @Operation(summary = "Get all attachments for a solution")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "List attachments", description = "Returns all attachments for a solution")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Attachments returned"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Solution not found")
+    })
     public ResponseEntity<ApiResponse<List<AttachmentResponseDTO>>> getAttachments(
-            @PathVariable UUID solutionId) {
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId) {
         log.info("Fetching attachments for solution: {}", solutionId);
         List<AttachmentResponseDTO> response = attachmentService.getAttachmentsBySolutionId(solutionId);
         return ResponseEntity.ok(ApiResponse.success(response));
@@ -52,10 +69,17 @@ public class AttachmentController {
 
     @DeleteMapping("/{attachmentId}")
     @PreAuthorize("hasAnyRole('ENGINEER', 'MANAGER', 'ADMIN')")
-    @Operation(summary = "Delete an attachment from a solution")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Delete an attachment", description = "Deletes an attachment from the solution")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Attachment deleted"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Forbidden"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Attachment not found")
+    })
     public ResponseEntity<ApiResponse<Void>> deleteAttachment(
-            @PathVariable UUID solutionId,
-            @PathVariable UUID attachmentId,
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId,
+            @Parameter(description = "Attachment UUID") @PathVariable UUID attachmentId,
             @CurrentUser UUID userId) {
         log.info("Deleting attachment: {} from solution: {}", attachmentId, solutionId);
         attachmentService.deleteAttachment(solutionId, attachmentId, userId);

@@ -6,6 +6,9 @@ import com.cognizant.Solution_service.dto.response.VoteResponseDTO;
 import com.cognizant.Solution_service.security.CurrentUser;
 import com.cognizant.Solution_service.service.VoteService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,16 +24,27 @@ import java.util.UUID;
 @RequestMapping("/api/solutions/{solutionId}/votes")
 @RequiredArgsConstructor
 @Slf4j
-@Tag(name = "Vote", description = "Vote management APIs")
+@Tag(name = "Solution Votes", description = "Upvote/downvote solutions")
 public class VoteController {
 
     private final VoteService voteService;
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ENGINEER', 'MANAGER', 'ADMIN')")
-    @Operation(summary = "Add or update a vote for a solution")
+    // Any authenticated user can upvote/downvote a solution. We intentionally allow ROLE_USER
+    // here because the demo seeds end-users who need to mark solutions as helpful — gating
+    // this on ENGINEER/MANAGER/ADMIN would block normal feedback from real customers.
+    @PreAuthorize("hasAnyRole('USER', 'ENGINEER', 'MANAGER', 'ADMIN')")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Add or update a vote", description = "Records or changes the current user's vote")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Vote recorded"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Forbidden"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Solution not found")
+    })
     public ResponseEntity<ApiResponse<VoteResponseDTO>> addOrUpdateVote(
-            @PathVariable UUID solutionId,
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId,
             @Valid @RequestBody VoteRequestDTO request,
             @CurrentUser UUID userId) {
         log.info("Processing vote for solution: {}", solutionId);
@@ -40,18 +54,32 @@ public class VoteController {
     }
 
     @GetMapping
-    @Operation(summary = "Get all votes for a solution")
-    public ResponseEntity<ApiResponse<List<VoteResponseDTO>>> getVotes(@PathVariable UUID solutionId) {
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "List votes for a solution", description = "Returns all votes cast on a solution")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Votes returned"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Solution not found")
+    })
+    public ResponseEntity<ApiResponse<List<VoteResponseDTO>>> getVotes(
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId) {
         log.info("Fetching votes for solution: {}", solutionId);
         List<VoteResponseDTO> response = voteService.getVotesBySolutionId(solutionId);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 
     @DeleteMapping
-    @PreAuthorize("hasAnyRole('ENGINEER', 'MANAGER', 'ADMIN')")
-    @Operation(summary = "Remove a vote from a solution")
+    @PreAuthorize("hasAnyRole('USER', 'ENGINEER', 'MANAGER', 'ADMIN')")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Remove a vote", description = "Removes the current user's vote from a solution")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Vote removed"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Forbidden"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Vote not found")
+    })
     public ResponseEntity<ApiResponse<Void>> removeVote(
-            @PathVariable UUID solutionId,
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId,
             @CurrentUser UUID userId) {
         log.info("Removing vote for solution: {} by user: {}", solutionId, userId);
         voteService.removeVote(solutionId, userId);

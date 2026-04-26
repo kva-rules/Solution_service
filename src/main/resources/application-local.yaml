@@ -1,0 +1,54 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: solution-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/solution_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: solution-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+jwt:
+  secret: myVerySecretKeyForJWTThatIsLongEnoughForHS512Signature
+
+app:
+  jwt:
+    secret: myVerySecretKeyForJWTThatIsLongEnoughForHS512Signature
+  kafka:
+    topics:
+      solution-created: solution.created
+      solution-updated: solution.updated
+      solution-approved: solution.approved
+      solution-rejected: solution.rejected
+      solution-commented: solution.commented
+      solution-voted: solution.voted
+
+logging:
+  level:
+    root: INFO
+    com.cognizant.solution_service: DEBUG
+    org.springframework.security: DEBUG

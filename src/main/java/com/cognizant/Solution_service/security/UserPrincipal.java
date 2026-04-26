@@ -25,8 +25,12 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
+        // auth-service already emits roles with the "ROLE_" prefix (e.g. "ROLE_ADMIN").
+        // Don't double-prefix or hasRole('ADMIN') (which expects authority "ROLE_ADMIN") will fail.
+        if (roles == null) return List.of();
         return roles.stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                .map(r -> r.startsWith("ROLE_") ? r : "ROLE_" + r)
+                .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
     }
 
