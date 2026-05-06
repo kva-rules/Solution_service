@@ -2,9 +2,10 @@ package com.cognizant.Solution_service.kafka;
 
 import com.cognizant.Solution_service.domain.Solution;
 import com.cognizant.Solution_service.domain.SolutionComment;
-import com.cognizant.Solution_service.domain.SolutionContributor;
 import com.cognizant.Solution_service.domain.SolutionVote;
 import com.library.common.event.SolutionApprovedEvent;
+import com.library.common.event.SolutionRejectedEvent;
+import com.library.common.event.SolutionSubmittedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,6 +30,9 @@ public class SolutionEventProducer {
     @Value("${app.kafka.topics.solution-updated}")
     private String solutionUpdatedTopic;
 
+    @Value("${app.kafka.topics.solution-submitted:solution.submitted}")
+    private String solutionSubmittedTopic;
+
     @Value("${app.kafka.topics.solution-approved}")
     private String solutionApprovedTopic;
 
@@ -42,58 +46,70 @@ public class SolutionEventProducer {
     private String solutionVotedTopic;
 
     public void publishSolutionCreated(Solution solution) {
-        SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_CREATED);
-        sendEvent(solutionCreatedTopic, event);
-        log.info("Published solution.created event for solution: {}", solution.getSolutionId());
+        sendEvent(solutionCreatedTopic, buildEvent(solution, SolutionEvent.SOLUTION_CREATED));
     }
 
     public void publishSolutionUpdated(Solution solution) {
-        SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_UPDATED);
-        sendEvent(solutionUpdatedTopic, event);
-        log.info("Published solution.updated event for solution: {}", solution.getSolutionId());
+        sendEvent(solutionUpdatedTopic, buildEvent(solution, SolutionEvent.SOLUTION_UPDATED));
+    }
+
+    public void publishSolutionSubmitted(Solution solution) {
+        sendEvent(solutionSubmittedTopic, buildEvent(solution, SolutionEvent.SOLUTION_SUBMITTED));
+
+        SolutionSubmittedEvent commonEvent = SolutionSubmittedEvent.builder()
+                .solutionId(solution.getSolutionId().toString())
+                .ticketId(solution.getTicketId())
+                .createdBy(solution.getCreatedBy() != null ? solution.getCreatedBy().toString() : null)
+                .solutionTitle(solution.getTitle())
+                .build();
+
+        genericKafkaTemplate.send("solution.submitted", commonEvent);
+        log.info("Published solution.submitted for solution: {}", solution.getSolutionId());
     }
 
     public void publishSolutionApproved(Solution solution) {
-        SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_APPROVED);
-        sendEvent(solutionApprovedTopic, event);
-        
-        // Also publish SolutionApprovedEvent from common library for cross-service consumption
-        List<Long> contributorIds = solution.getContributors() != null
+        sendEvent(solutionApprovedTopic, buildEvent(solution, SolutionEvent.SOLUTION_APPROVED));
+
+        List<String> contributorIds = solution.getContributors() != null
                 ? solution.getContributors().stream()
-                        .map(c -> c.getUserId().getMostSignificantBits())
+                        .map(c -> c.getUserId().toString())
                         .collect(Collectors.toList())
                 : List.of();
-        
+
         SolutionApprovedEvent commonEvent = SolutionApprovedEvent.builder()
-                .solutionId(solution.getSolutionId().getMostSignificantBits())
-                .ticketId(solution.getTicketId() != null ? Long.parseLong(solution.getTicketId().replaceAll("[^0-9]", "").substring(0, Math.min(18, solution.getTicketId().replaceAll("[^0-9]", "").length()))) : null)
+                .solutionId(solution.getSolutionId().toString())
+                .ticketId(solution.getTicketId())
                 .contributorIds(contributorIds)
-                .difficulty("MEDIUM") // Default difficulty, should be fetched from ticket
+                .difficulty("MEDIUM")
                 .solutionText(solution.getSolutionContent())
+                .solutionTitle(solution.getTitle())
                 .build();
-        
+
         genericKafkaTemplate.send("solution.approved", commonEvent);
-        log.info("Published solution.approved event for solution: {}", solution.getSolutionId());
+        log.info("Published solution.approved for solution: {}", solution.getSolutionId());
     }
 
     public void publishSolutionRejected(Solution solution) {
-        SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_REJECTED);
-        sendEvent(solutionRejectedTopic, event);
-        log.info("Published solution.rejected event for solution: {}", solution.getSolutionId());
+        sendEvent(solutionRejectedTopic, buildEvent(solution, SolutionEvent.SOLUTION_REJECTED));
+
+        SolutionRejectedEvent commonEvent = SolutionRejectedEvent.builder()
+                .solutionId(solution.getSolutionId().toString())
+                .ticketId(solution.getTicketId())
+                .createdBy(solution.getCreatedBy() != null ? solution.getCreatedBy().toString() : null)
+                .rejectionReason(solution.getRejectionReason())
+                .solutionTitle(solution.getTitle())
+                .build();
+
+        genericKafkaTemplate.send("solution.rejected", commonEvent);
+        log.info("Published solution.rejected for solution: {}", solution.getSolutionId());
     }
 
     public void publishSolutionCommented(Solution solution, SolutionComment comment) {
-        SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_COMMENTED);
-        sendEvent(solutionCommentedTopic, event);
-        log.info("Published solution.commented event for solution: {}, comment: {}", 
-                solution.getSolutionId(), comment.getCommentId());
+        sendEvent(solutionCommentedTopic, buildEvent(solution, SolutionEvent.SOLUTION_COMMENTED));
     }
 
     public void publishSolutionVoted(Solution solution, SolutionVote vote) {
-        SolutionEvent event = buildEvent(solution, SolutionEvent.SOLUTION_VOTED);
-        sendEvent(solutionVotedTopic, event);
-        log.info("Published solution.voted event for solution: {}, vote: {}", 
-                solution.getSolutionId(), vote.getVoteId());
+        sendEvent(solutionVotedTopic, buildEvent(solution, SolutionEvent.SOLUTION_VOTED));
     }
 
     private SolutionEvent buildEvent(Solution solution, String eventType) {
@@ -104,7 +120,8 @@ public class SolutionEventProducer {
                 .title(solution.getTitle())
                 .createdBy(solution.getCreatedBy())
                 .status(solution.getStatus().name())
-                .contributors(solution.getContributors() != null 
+                .rejectionReason(solution.getRejectionReason())
+                .contributors(solution.getContributors() != null
                         ? solution.getContributors().stream()
                                 .map(c -> c.getUserId())
                                 .collect(Collectors.toList())

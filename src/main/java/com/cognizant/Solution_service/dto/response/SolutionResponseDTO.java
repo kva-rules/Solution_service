@@ -31,6 +31,8 @@ public class SolutionResponseDTO {
     private List<CommentResponseDTO> comments;
     private List<VoteResponseDTO> votes;
     private List<AttachmentResponseDTO> attachments;
+    private String rejectionReason;
+    private UUID knowledgeArticleId;
     private Integer upvoteCount;
     private Integer downvoteCount;
     private LocalDateTime createdAt;

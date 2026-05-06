@@ -20,4 +20,8 @@ public class SolutionRequestDTO {
 
     @NotBlank(message = "Solution content is required")
     private String solutionContent;
+
+    private String articleTitle;
+
+    private String articleContent;
 }

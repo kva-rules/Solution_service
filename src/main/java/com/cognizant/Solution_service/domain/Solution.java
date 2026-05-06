@@ -58,6 +58,12 @@ public class Solution {
     @Column(name = "approved_at")
     private LocalDateTime approvedAt;
 
+    @Column(name = "rejection_reason", columnDefinition = "TEXT")
+    private String rejectionReason;
+
+    @Column(name = "knowledge_article_id")
+    private UUID knowledgeArticleId;
+
     @Column(name = "is_deleted")
     @Builder.Default
     private Boolean deleted = false;

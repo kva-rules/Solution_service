@@ -229,7 +229,7 @@ class SolutionServiceTest {
         when(solutionMapper.toResponseDTO(any(Solution.class))).thenReturn(responseDTO);
         doNothing().when(eventProducer).publishSolutionRejected(any(Solution.class));
 
-        SolutionResponseDTO result = solutionService.rejectSolution(solutionId, userId);
+        SolutionResponseDTO result = solutionService.rejectSolution(solutionId, userId, "Not relevant enough");
 
         assertThat(result).isNotNull();
         verify(solutionRepository).save(argThat(s -> s.getStatus() == Status.REJECTED));

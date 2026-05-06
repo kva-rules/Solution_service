@@ -21,11 +21,13 @@ public class SolutionEvent {
     private String title;
     private UUID createdBy;
     private String status;
+    private String rejectionReason;
     private List<UUID> contributors;
     private LocalDateTime timestamp;
 
     public static final String SOLUTION_CREATED = "solution.created";
     public static final String SOLUTION_UPDATED = "solution.updated";
+    public static final String SOLUTION_SUBMITTED = "solution.submitted";
     public static final String SOLUTION_APPROVED = "solution.approved";
     public static final String SOLUTION_REJECTED = "solution.rejected";
     public static final String SOLUTION_COMMENTED = "solution.commented";

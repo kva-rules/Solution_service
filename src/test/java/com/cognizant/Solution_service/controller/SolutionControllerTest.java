@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -131,7 +132,7 @@ class SolutionControllerTest {
     void rejectSolution_Success() throws Exception {
         responseDTO.setStatus(Status.REJECTED);
 
-        when(solutionService.rejectSolution(eq(solutionId), any(UUID.class))).thenReturn(responseDTO);
+        when(solutionService.rejectSolution(eq(solutionId), any(UUID.class), anyString())).thenReturn(responseDTO);
 
         mockMvc.perform(put("/api/solutions/{id}/reject", solutionId)
                         .with(csrf()))

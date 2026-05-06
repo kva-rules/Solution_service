@@ -23,9 +23,15 @@ public interface SolutionService {
 
     Page<SolutionResponseDTO> getAllSolutions(Pageable pageable);
 
+    SolutionResponseDTO submitForReview(UUID solutionId, UUID userId);
+
     SolutionResponseDTO approveSolution(UUID solutionId, UUID approverId);
 
-    SolutionResponseDTO rejectSolution(UUID solutionId, UUID rejectorId);
+    SolutionResponseDTO rejectSolution(UUID solutionId, UUID rejectorId, String reason);
+
+    Page<SolutionResponseDTO> getPendingSolutions(Pageable pageable);
+
+    Page<SolutionResponseDTO> getMySolutions(UUID userId, Pageable pageable);
 
     StatisticsResponseDTO getStatistics();
 

@@ -78,7 +78,7 @@ public class SolutionServiceImpl implements SolutionService {
                 .build();
         contributorRepository.save(contributor);
 
-        log.info("Solution created successfully with ID: {}", solution.getSolutionId());
+        log.info("Solution created with ID: {}", solution.getSolutionId());
         eventProducer.publishSolutionCreated(solution);
 
         return solutionMapper.toResponseDTO(solution);
@@ -92,6 +92,12 @@ public class SolutionServiceImpl implements SolutionService {
 
         if (solution.getIsApproved()) {
             throw new AlreadyApprovedException("Cannot update an approved solution");
+        }
+
+        // Allow editing a REJECTED solution; reset it to DRAFT so it can be resubmitted
+        if (solution.getStatus() == Status.REJECTED) {
+            solution.setStatus(Status.DRAFT);
+            solution.setRejectionReason(null);
         }
 
         int newVersionNumber = solution.getCurrentVersion() + 1;
@@ -129,18 +135,14 @@ public class SolutionServiceImpl implements SolutionService {
     @Override
     public void deleteSolution(UUID solutionId, UUID userId) {
         log.info("Deleting solution: {} by user: {}", solutionId, userId);
-
         Solution solution = findSolutionOrThrow(solutionId);
         solution.setDeleted(true);
         solutionRepository.save(solution);
-
-        log.info("Solution deleted successfully: {}", solutionId);
     }
 
     @Override
     @Transactional(readOnly = true)
     public SolutionResponseDTO getSolutionById(UUID solutionId) {
-        log.debug("Fetching solution: {}", solutionId);
         Solution solution = findSolutionOrThrow(solutionId);
         return enrichSolutionResponse(solutionMapper.toResponseDTO(solution), solution);
     }
@@ -148,27 +150,49 @@ public class SolutionServiceImpl implements SolutionService {
     @Override
     @Transactional(readOnly = true)
     public Page<SolutionResponseDTO> getSolutionsByTicket(String ticketId, Pageable pageable) {
-        log.debug("Fetching solutions for ticket: {}", ticketId);
         return solutionRepository.findByTicketIdAndDeletedFalse(ticketId, pageable)
-                .map(solution -> enrichSolutionResponse(solutionMapper.toResponseDTO(solution), solution));
+                .map(s -> enrichSolutionResponse(solutionMapper.toResponseDTO(s), s));
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<SolutionResponseDTO> getAllSolutions(Pageable pageable) {
-        log.debug("Fetching all solutions");
         return solutionRepository.findByDeletedFalse(pageable)
-                .map(solution -> enrichSolutionResponse(solutionMapper.toResponseDTO(solution), solution));
+                .map(s -> enrichSolutionResponse(solutionMapper.toResponseDTO(s), s));
+    }
+
+    @Override
+    public SolutionResponseDTO submitForReview(UUID solutionId, UUID userId) {
+        log.info("Submitting solution for review: {} by user: {}", solutionId, userId);
+
+        Solution solution = findSolutionOrThrow(solutionId);
+
+        if (solution.getStatus() != Status.DRAFT && solution.getStatus() != Status.REJECTED) {
+            throw new IllegalStateException("Only DRAFT or REJECTED solutions can be submitted for review");
+        }
+
+        solution.setStatus(Status.UNDER_REVIEW);
+        solution.setRejectionReason(null);
+        solution = solutionRepository.save(solution);
+
+        log.info("Solution submitted for review: {}", solutionId);
+        eventProducer.publishSolutionSubmitted(solution);
+
+        return solutionMapper.toResponseDTO(solution);
     }
 
     @Override
     public SolutionResponseDTO approveSolution(UUID solutionId, UUID approverId) {
-        log.info("Approving solution: {} by manager: {}", solutionId, approverId);
+        log.info("Approving solution: {} by: {}", solutionId, approverId);
 
         Solution solution = findSolutionOrThrow(solutionId);
 
         if (solution.getIsApproved()) {
             throw new AlreadyApprovedException("Solution is already approved");
+        }
+
+        if (solution.getStatus() != Status.UNDER_REVIEW) {
+            throw new IllegalStateException("Only solutions under review can be approved (current status: " + solution.getStatus() + ")");
         }
 
         solution.setIsApproved(true);
@@ -177,15 +201,15 @@ public class SolutionServiceImpl implements SolutionService {
         solution.setApprovedAt(LocalDateTime.now());
         solution = solutionRepository.save(solution);
 
-        log.info("Solution approved successfully: {}", solutionId);
+        log.info("Solution approved: {}", solutionId);
         eventProducer.publishSolutionApproved(solution);
 
         return solutionMapper.toResponseDTO(solution);
     }
 
     @Override
-    public SolutionResponseDTO rejectSolution(UUID solutionId, UUID rejectorId) {
-        log.info("Rejecting solution: {} by manager: {}", solutionId, rejectorId);
+    public SolutionResponseDTO rejectSolution(UUID solutionId, UUID rejectorId, String reason) {
+        log.info("Rejecting solution: {} by: {}", solutionId, rejectorId);
 
         Solution solution = findSolutionOrThrow(solutionId);
 
@@ -194,6 +218,7 @@ public class SolutionServiceImpl implements SolutionService {
         }
 
         solution.setStatus(Status.REJECTED);
+        solution.setRejectionReason(reason);
         solution = solutionRepository.save(solution);
 
         log.info("Solution rejected: {}", solutionId);
@@ -204,9 +229,21 @@ public class SolutionServiceImpl implements SolutionService {
 
     @Override
     @Transactional(readOnly = true)
-    public StatisticsResponseDTO getStatistics() {
-        log.debug("Fetching solution statistics");
+    public Page<SolutionResponseDTO> getPendingSolutions(Pageable pageable) {
+        return solutionRepository.findByStatusAndDeletedFalse(Status.UNDER_REVIEW, pageable)
+                .map(s -> enrichSolutionResponse(solutionMapper.toResponseDTO(s), s));
+    }
 
+    @Override
+    @Transactional(readOnly = true)
+    public Page<SolutionResponseDTO> getMySolutions(UUID userId, Pageable pageable) {
+        return solutionRepository.findByCreatedBy(userId, pageable)
+                .map(s -> enrichSolutionResponse(solutionMapper.toResponseDTO(s), s));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public StatisticsResponseDTO getStatistics() {
         Long totalSolutions = solutionRepository.countAllSolutions();
         Long approvedSolutions = solutionRepository.countApprovedSolutions();
         Long pendingSolutions = solutionRepository.countByStatus(Status.UNDER_REVIEW);
@@ -235,7 +272,6 @@ public class SolutionServiceImpl implements SolutionService {
     @Override
     @Transactional(readOnly = true)
     public SolutionResponseDTO getSolutionByTicketIdInternal(String ticketId) {
-        log.debug("Internal API: Fetching approved solution for ticket: {}", ticketId);
         Solution solution = solutionRepository.findApprovedSolutionByTicketId(ticketId)
                 .orElseThrow(() -> new ResourceNotFoundException("No approved solution found for ticket: " + ticketId));
         return solutionMapper.toResponseDTO(solution);

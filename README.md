@@ -96,7 +96,9 @@ Live: **http://localhost:8084/swagger-ui.html**.
 
 ## Kafka events produced
 - **`solution.created`** — on POST /api/solutions
-- **`solution.approved`** — on approve endpoint (triggers reward +30 pts to author + contributors)
+- **`solution.approved`** — on approve endpoint; **two messages are published to this topic**:
+  1. A local `SolutionEvent` (no `__TypeId__` header) with `contributors: List<UUID>` — consumed by `reward-service` via its `solutionApprovedContainerFactory`
+  2. A `SolutionApprovedEvent` from the common-library (with `__TypeId__` header) with `contributorIds: List<String>` — consumed by `notification-service`
 - **`solution.voted`** — on each up/down vote (triggers reward +5 pts to author on upvote)
 
 ---
