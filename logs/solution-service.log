@@ -1,228 +1,2580 @@
-2026-04-17 20:49:25 [restartedMain] INFO  c.c.S.SolutionServiceApplication - Starting SolutionServiceApplication using Java 17.0.18 with PID 21663 (/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/classes started by abhidhabmellwyn in /Users/abhidhabmellwyn/Downloads/Services/Solution_service)
-2026-04-17 20:49:25 [restartedMain] INFO  c.c.S.SolutionServiceApplication - No active profile set, falling back to 1 default profile: "default"
-2026-04-17 20:49:25 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-04-17 20:49:25 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-04-17 20:49:26 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-04-17 20:49:26 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 32 ms. Found 6 JPA repository interfaces.
-2026-04-17 20:49:26 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8084 (http)
-2026-04-17 20:49:26 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-04-17 20:49:26 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
-2026-04-17 20:49:26 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-04-17 20:49:26 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 887 ms
-2026-04-17 20:49:26 [restartedMain] ERROR o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in file [/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/classes/com/cognizant/Solution_service/security/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Injection of autowired dependencies failed
-2026-04-17 20:49:26 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
-2026-04-17 20:49:26 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
-2026-04-17 20:49:26 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+2026-05-12 14:23:56 [main] INFO  c.c.S.SolutionServiceApplication - Starting SolutionServiceApplication v0.0.1-SNAPSHOT using Java 21.0.10 with PID 10230 (/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/solution-service-0.0.1-SNAPSHOT.jar started by abhidhabmellwyn in /Users/abhidhabmellwyn/Downloads/Services/Solution_service)
+2026-05-12 14:23:56 [main] INFO  c.c.S.SolutionServiceApplication - The following 1 profile is active: "local"
+2026-05-12 14:23:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-12 14:23:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 56 ms. Found 6 JPA repository interfaces.
+2026-05-12 14:23:58 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8084 (http)
+2026-05-12 14:23:58 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-12 14:23:58 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-05-12 14:23:58 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-12 14:23:58 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2204 ms
+2026-05-12 14:23:59 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-12 14:23:59 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.3.1.Final
+2026-05-12 14:23:59 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-12 14:23:59 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-12 14:23:59 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-12 14:23:59 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5690c2a8
+2026-05-12 14:23:59 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-12 14:23:59 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-12 14:24:00 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-12 14:24:01 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-12 14:24:01 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-12 14:24:02 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-12 14:24:02 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-04-17 20:49:26 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-org.springframework.context.ApplicationContextException: Unable to start web server
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:165)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:610)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:455)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:323)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1342)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1331)
-	at com.cognizant.Solution_service.SolutionServiceApplication.main(SolutionServiceApplication.java:10)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
-	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:142)
-	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:104)
-	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:501)
-	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:218)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:188)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:162)
-	... 13 common frames omitted
-Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in file [/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/classes/com/cognizant/Solution_service/security/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Injection of autowired dependencies failed
-	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:802)
-	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:241)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1356)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1193)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:204)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:266)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:240)
-	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52)
-	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4850)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
-	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
-	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
-	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:845)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
-	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
-	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
-	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:240)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:917)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:488)
-	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:123)
-	... 18 common frames omitted
-Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jwtTokenProvider': Injection of autowired dependencies failed
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:499)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1420)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
-	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1441)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1348)
-	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:911)
-	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:789)
-	... 59 common frames omitted
-Caused by: java.lang.IllegalArgumentException: Could not resolve placeholder 'app.jwt.secret' in value "${app.jwt.secret}"
-	at org.springframework.util.PropertyPlaceholderHelper.parseStringValue(PropertyPlaceholderHelper.java:180)
-	at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:126)
-	at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:239)
-	at org.springframework.core.env.AbstractPropertyResolver.resolveRequiredPlaceholders(AbstractPropertyResolver.java:210)
-	at org.springframework.context.support.PropertySourcesPlaceholderConfigurer.lambda$processProperties$0(PropertySourcesPlaceholderConfigurer.java:200)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.resolveEmbeddedValue(AbstractBeanFactory.java:921)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1372)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1348)
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:769)
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:752)
-	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493)
-	... 71 common frames omitted
-2026-04-17 20:49:34 [restartedMain] INFO  c.c.S.SolutionServiceApplication - Starting SolutionServiceApplication using Java 17.0.18 with PID 21921 (/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/classes started by abhidhabmellwyn in /Users/abhidhabmellwyn/Downloads/Services/Solution_service)
-2026-04-17 20:49:34 [restartedMain] INFO  c.c.S.SolutionServiceApplication - No active profile set, falling back to 1 default profile: "default"
-2026-04-17 20:49:35 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-04-17 20:49:35 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-04-17 20:49:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-04-17 20:49:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 28 ms. Found 6 JPA repository interfaces.
-2026-04-17 20:49:35 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8084 (http)
-2026-04-17 20:49:35 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-04-17 20:49:35 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
-2026-04-17 20:49:35 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-04-17 20:49:35 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 907 ms
-2026-04-17 20:49:36 [restartedMain] ERROR o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in file [/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/classes/com/cognizant/Solution_service/security/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Injection of autowired dependencies failed
-2026-04-17 20:49:36 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
-2026-04-17 20:49:36 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
-2026-04-17 20:49:36 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+Using generated security password: aacb459a-751b-4c22-83c3-98f358650588
 
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-04-17 20:49:36 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-org.springframework.context.ApplicationContextException: Unable to start web server
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:165)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:610)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:455)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:323)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1342)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1331)
-	at com.cognizant.Solution_service.SolutionServiceApplication.main(SolutionServiceApplication.java:10)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
-	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:142)
-	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:104)
-	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:501)
-	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:218)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:188)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:162)
-	... 13 common frames omitted
-Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in file [/Users/abhidhabmellwyn/Downloads/Services/Solution_service/target/classes/com/cognizant/Solution_service/security/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Injection of autowired dependencies failed
-	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:802)
-	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:241)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1356)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1193)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:204)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153)
-	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:266)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:240)
-	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52)
-	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4850)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
-	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
-	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
-	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:845)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
-	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
-	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
-	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
-	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:240)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:917)
-	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
-	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:488)
-	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:123)
-	... 18 common frames omitted
-Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jwtTokenProvider': Injection of autowired dependencies failed
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:499)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1420)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
-	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1441)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1348)
-	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:911)
-	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:789)
-	... 59 common frames omitted
-Caused by: java.lang.IllegalArgumentException: Could not resolve placeholder 'app.jwt.secret' in value "${app.jwt.secret}"
-	at org.springframework.util.PropertyPlaceholderHelper.parseStringValue(PropertyPlaceholderHelper.java:180)
-	at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:126)
-	at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:239)
-	at org.springframework.core.env.AbstractPropertyResolver.resolveRequiredPlaceholders(AbstractPropertyResolver.java:210)
-	at org.springframework.context.support.PropertySourcesPlaceholderConfigurer.lambda$processProperties$0(PropertySourcesPlaceholderConfigurer.java:200)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.resolveEmbeddedValue(AbstractBeanFactory.java:921)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1372)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1348)
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:769)
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:752)
-	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:145)
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493)
-	... 71 common frames omitted
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-05-12 14:24:02 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoint(s) beneath base path '/actuator'
+2026-05-12 14:24:02 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@bff5b50, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5f58ff4f, org.springframework.security.web.context.SecurityContextHolderFilter@68172eeb, org.springframework.security.web.header.HeaderWriterFilter@53e36530, org.springframework.web.filter.CorsFilter@18cbd36b, org.springframework.security.web.authentication.logout.LogoutFilter@28fb3476, com.cognizant.Solution_service.security.JwtAuthenticationFilter@2987d0fa, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7d1a1ee9, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@438fc55e, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5f851718, org.springframework.security.web.session.SessionManagementFilter@698af960, org.springframework.security.web.access.ExceptionTranslationFilter@520d0137, org.springframework.security.web.access.intercept.AuthorizationFilter@6b907eec]
+2026-05-12 14:24:03 [main] INFO  o.a.k.c.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-05-12 14:24:03 [main] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.6.0
+2026-05-12 14:24:03 [main] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 60e845626d8a465a
+2026-05-12 14:24:03 [main] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1778576043462
+2026-05-12 14:24:03 [kafka-admin-client-thread | adminclient-1] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-1 unregistered
+2026-05-12 14:24:03 [kafka-admin-client-thread | adminclient-1] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-05-12 14:24:03 [kafka-admin-client-thread | adminclient-1] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-05-12 14:24:03 [kafka-admin-client-thread | adminclient-1] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-05-12 14:24:03 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8084 (http) with context path ''
+2026-05-12 14:24:03 [main] INFO  c.c.S.SolutionServiceApplication - Started SolutionServiceApplication in 7.636 seconds (process running for 8.101)
+2026-05-12 14:24:32 [http-nio-8084-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-12 14:24:32 [http-nio-8084-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-12 14:24:32 [http-nio-8084-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-12 14:24:32 [http-nio-8084-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing GET /actuator/health
+2026-05-12 14:24:32 [http-nio-8084-exec-1] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/actuator/health' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-05-12 14:24:32 [http-nio-8084-exec-1] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-05-12 14:24:32 [http-nio-8084-exec-1] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/actuator/health' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-05-12 14:24:32 [http-nio-8084-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured GET /actuator/health
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/solutions
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/solutions
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        not(s1_0.is_deleted) 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(s1_0.solution_id) 
+    from
+        solutions s1_0 
+    where
+        not(s1_0.is_deleted)
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:31:09 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:32:08 [http-nio-8084-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/solutions
+2026-05-12 14:32:08 [http-nio-8084-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/solutions
+2026-05-12 14:32:08 [http-nio-8084-exec-3] ERROR c.c.S.e.GlobalExceptionHandler - Validation failed: {solutionContent=Solution content is required, title=Title is required}
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/solutions
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/solutions
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.createSolution(com.cognizant.Solution_service.dto.request.SolutionRequestDTO,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.createSolution(com.cognizant.Solution_service.dto.request.SolutionRequestDTO,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  c.c.S.s.impl.SolutionServiceImpl - Creating solution for ticket: 8de2927e-21f0-4e52-a4d5-b2bc9914ff8b by user: de01139a-be1d-445b-916c-bc0f66a6a32c
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  c.c.S.s.impl.SolutionServiceImpl - Solution created with ID: 94469df0-35e3-495c-9d03-942ff0b03b49
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.type = none
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.6.0
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 60e845626d8a465a
+2026-05-12 14:32:30 [http-nio-8084-exec-4] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1778576550525
+2026-05-12 14:32:30 [kafka-producer-network-thread | producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: 538wPjqAT8OPgbqLgW0seg
+2026-05-12 14:32:30 [kafka-producer-network-thread | producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-1] ProducerId set to 7002 with epoch 0
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        solutions
+        (approved_at, approved_by, created_at, created_by, current_version, is_deleted, is_approved, knowledge_article_id, rejection_reason, solution_content, status, ticket_id, title, updated_at, solution_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        solution_versions
+        (change_summary, content, created_at, edited_by, solution_id, title, version_number, version_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+2026-05-12 14:32:30 [http-nio-8084-exec-4] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        solution_contributors
+        (joined_at, role, solution_id, user_id, contributor_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-05-12 14:32:30 [http-nio-8084-exec-5] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/solutions/94469df0-35e3-495c-9d03-942ff0b03b49/approve
+2026-05-12 14:32:30 [http-nio-8084-exec-5] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/solutions/94469df0-35e3-495c-9d03-942ff0b03b49/approve
+2026-05-12 14:32:30 [http-nio-8084-exec-5] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.approveSolution(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:32:30 [http-nio-8084-exec-5] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.approveSolution(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:32:30 [http-nio-8084-exec-5] INFO  c.c.S.s.impl.SolutionServiceImpl - Approving solution: 94469df0-35e3-495c-9d03-942ff0b03b49 by: 5afffce5-349a-4d76-8cfe-e12e9ed8184d
+2026-05-12 14:32:30 [http-nio-8084-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        s1_0.solution_id=? 
+        and not(s1_0.is_deleted)
+2026-05-12 14:32:30 [http-nio-8084-exec-5] ERROR c.c.S.e.GlobalExceptionHandler - Illegal state: Only solutions under review can be approved (current status: DRAFT)
+2026-05-12 14:32:57 [http-nio-8084-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing GET /v3/api-docs
+2026-05-12 14:32:57 [http-nio-8084-exec-6] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-05-12 14:32:57 [http-nio-8084-exec-6] DEBUG o.s.security.web.FilterChainProxy - Secured GET /v3/api-docs
+2026-05-12 14:32:57 [http-nio-8084-exec-6] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 301 ms
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing PATCH /api/solutions/94469df0-35e3-495c-9d03-942ff0b03b49/submit
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured PATCH /api/solutions/94469df0-35e3-495c-9d03-942ff0b03b49/submit
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.submitForReview(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.submitForReview(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  c.c.S.s.impl.SolutionServiceImpl - Submitting solution for review: 94469df0-35e3-495c-9d03-942ff0b03b49 by user: de01139a-be1d-445b-916c-bc0f66a6a32c
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        s1_0.solution_id=? 
+        and not(s1_0.is_deleted)
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  c.c.S.s.impl.SolutionServiceImpl - Solution submitted for review: 94469df0-35e3-495c-9d03-942ff0b03b49
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-2
+	compression.type = none
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-2] Instantiated an idempotent producer.
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.6.0
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 60e845626d8a465a
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1778576587691
+2026-05-12 14:33:07 [kafka-producer-network-thread | producer-2] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-2] Cluster ID: 538wPjqAT8OPgbqLgW0seg
+2026-05-12 14:33:07 [kafka-producer-network-thread | producer-2] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-2] ProducerId set to 7003 with epoch 0
+2026-05-12 14:33:07 [http-nio-8084-exec-7] INFO  c.c.S.kafka.SolutionEventProducer - Published solution.submitted for solution: 94469df0-35e3-495c-9d03-942ff0b03b49
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-7] DEBUG org.hibernate.SQL - 
+    update
+        solutions 
+    set
+        approved_at=?,
+        approved_by=?,
+        created_by=?,
+        current_version=?,
+        is_deleted=?,
+        is_approved=?,
+        knowledge_article_id=?,
+        rejection_reason=?,
+        solution_content=?,
+        status=?,
+        ticket_id=?,
+        title=?,
+        updated_at=? 
+    where
+        solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/solutions/94469df0-35e3-495c-9d03-942ff0b03b49/approve
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/solutions/94469df0-35e3-495c-9d03-942ff0b03b49/approve
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.approveSolution(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.approveSolution(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:33:07 [http-nio-8084-exec-8] INFO  c.c.S.s.impl.SolutionServiceImpl - Approving solution: 94469df0-35e3-495c-9d03-942ff0b03b49 by: 5afffce5-349a-4d76-8cfe-e12e9ed8184d
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        s1_0.solution_id=? 
+        and not(s1_0.is_deleted)
+2026-05-12 14:33:07 [http-nio-8084-exec-8] INFO  c.c.S.s.impl.SolutionServiceImpl - Solution approved: 94469df0-35e3-495c-9d03-942ff0b03b49
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-8] INFO  c.c.S.kafka.SolutionEventProducer - Published solution.approved for solution: 94469df0-35e3-495c-9d03-942ff0b03b49
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:33:07 [http-nio-8084-exec-8] DEBUG org.hibernate.SQL - 
+    update
+        solutions 
+    set
+        approved_at=?,
+        approved_by=?,
+        created_by=?,
+        current_version=?,
+        is_deleted=?,
+        is_approved=?,
+        knowledge_article_id=?,
+        rejection_reason=?,
+        solution_content=?,
+        status=?,
+        ticket_id=?,
+        title=?,
+        updated_at=? 
+    where
+        solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/solutions
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/solutions
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.createSolution(com.cognizant.Solution_service.dto.request.SolutionRequestDTO,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.createSolution(com.cognizant.Solution_service.dto.request.SolutionRequestDTO,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:34:23 [http-nio-8084-exec-10] INFO  c.c.S.s.impl.SolutionServiceImpl - Creating solution for ticket: 5ef93a4a-edf0-4d9e-b1b2-743b44bd2af8 by user: 0b260973-018a-4dcb-ab87-3b4b6aeea0d9
+2026-05-12 14:34:23 [http-nio-8084-exec-10] INFO  c.c.S.s.impl.SolutionServiceImpl - Solution created with ID: e9cbece0-3ce7-4203-ac02-58061b2081bd
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        solutions
+        (approved_at, approved_by, created_at, created_by, current_version, is_deleted, is_approved, knowledge_article_id, rejection_reason, solution_content, status, ticket_id, title, updated_at, solution_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        solution_versions
+        (change_summary, content, created_at, edited_by, solution_id, title, version_number, version_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+2026-05-12 14:34:23 [http-nio-8084-exec-10] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        solution_contributors
+        (joined_at, role, solution_id, user_id, contributor_id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing PATCH /api/solutions/e9cbece0-3ce7-4203-ac02-58061b2081bd/submit
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured PATCH /api/solutions/e9cbece0-3ce7-4203-ac02-58061b2081bd/submit
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.submitForReview(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.submitForReview(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:34:23 [http-nio-8084-exec-1] INFO  c.c.S.s.impl.SolutionServiceImpl - Submitting solution for review: e9cbece0-3ce7-4203-ac02-58061b2081bd by user: 0b260973-018a-4dcb-ab87-3b4b6aeea0d9
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        s1_0.solution_id=? 
+        and not(s1_0.is_deleted)
+2026-05-12 14:34:23 [http-nio-8084-exec-1] INFO  c.c.S.s.impl.SolutionServiceImpl - Solution submitted for review: e9cbece0-3ce7-4203-ac02-58061b2081bd
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-1] INFO  c.c.S.kafka.SolutionEventProducer - Published solution.submitted for solution: e9cbece0-3ce7-4203-ac02-58061b2081bd
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-1] DEBUG org.hibernate.SQL - 
+    update
+        solutions 
+    set
+        approved_at=?,
+        approved_by=?,
+        created_by=?,
+        current_version=?,
+        is_deleted=?,
+        is_approved=?,
+        knowledge_article_id=?,
+        rejection_reason=?,
+        solution_content=?,
+        status=?,
+        ticket_id=?,
+        title=?,
+        updated_at=? 
+    where
+        solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/solutions/e9cbece0-3ce7-4203-ac02-58061b2081bd/approve
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/solutions/e9cbece0-3ce7-4203-ac02-58061b2081bd/approve
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.approveSolution(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.cognizant.Solution_service.controller.SolutionController.approveSolution(java.util.UUID,java.util.UUID); target is of class [com.cognizant.Solution_service.controller.SolutionController]
+2026-05-12 14:34:23 [http-nio-8084-exec-2] INFO  c.c.S.s.impl.SolutionServiceImpl - Approving solution: e9cbece0-3ce7-4203-ac02-58061b2081bd by: 4840ffe6-ea38-4aba-96fb-cace17711075
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        s1_0.solution_id=? 
+        and not(s1_0.is_deleted)
+2026-05-12 14:34:23 [http-nio-8084-exec-2] INFO  c.c.S.s.impl.SolutionServiceImpl - Solution approved: e9cbece0-3ce7-4203-ac02-58061b2081bd
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-2] INFO  c.c.S.kafka.SolutionEventProducer - Published solution.approved for solution: e9cbece0-3ce7-4203-ac02-58061b2081bd
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-2] DEBUG org.hibernate.SQL - 
+    update
+        solutions 
+    set
+        approved_at=?,
+        approved_by=?,
+        created_by=?,
+        current_version=?,
+        is_deleted=?,
+        is_approved=?,
+        knowledge_article_id=?,
+        rejection_reason=?,
+        solution_content=?,
+        status=?,
+        ticket_id=?,
+        title=?,
+        updated_at=? 
+    where
+        solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/solutions
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/solutions
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.solution_id,
+        s1_0.approved_at,
+        s1_0.approved_by,
+        s1_0.created_at,
+        s1_0.created_by,
+        s1_0.current_version,
+        s1_0.is_deleted,
+        s1_0.is_approved,
+        s1_0.knowledge_article_id,
+        s1_0.rejection_reason,
+        s1_0.solution_content,
+        s1_0.status,
+        s1_0.ticket_id,
+        s1_0.title,
+        s1_0.updated_at 
+    from
+        solutions s1_0 
+    where
+        not(s1_0.is_deleted) 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(s1_0.solution_id) 
+    from
+        solutions s1_0 
+    where
+        not(s1_0.is_deleted)
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.version_id,
+        v1_0.change_summary,
+        v1_0.content,
+        v1_0.created_at,
+        v1_0.edited_by,
+        v1_0.title,
+        v1_0.version_number 
+    from
+        solution_versions v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.contributor_id,
+        c1_0.joined_at,
+        c1_0.role,
+        c1_0.user_id 
+    from
+        solution_contributors c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.solution_id,
+        c1_0.comment_id,
+        c1_0.comment_text,
+        c1_0.created_at,
+        c1_0.is_deleted,
+        c1_0.is_edited,
+        c1_0.parent_comment_id,
+        c1_0.updated_at,
+        c1_0.user_id 
+    from
+        solution_comments c1_0 
+    where
+        c1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        v1_0.solution_id,
+        v1_0.vote_id,
+        v1_0.created_at,
+        v1_0.updated_at,
+        v1_0.user_id,
+        v1_0.vote_type 
+    from
+        solution_votes v1_0 
+    where
+        v1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        a1_0.solution_id,
+        a1_0.attachment_id,
+        a1_0.file_name,
+        a1_0.file_size,
+        a1_0.file_type,
+        a1_0.file_url,
+        a1_0.uploaded_at,
+        a1_0.uploaded_by 
+    from
+        solution_attachments a1_0 
+    where
+        a1_0.solution_id=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:34:23 [http-nio-8084-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(sv1_0.vote_id) 
+    from
+        solution_votes sv1_0 
+    where
+        sv1_0.solution_id=? 
+        and sv1_0.vote_type=?
+2026-05-12 14:37:30 [kafka-producer-network-thread | producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Resetting the last seen epoch of partition solution.submitted-0 to 0 since the associated topicId changed from null to 50bxXqORSCCb0bWzEICHWQ
+2026-05-12 14:37:30 [kafka-producer-network-thread | producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Resetting the last seen epoch of partition solution.created-0 to 0 since the associated topicId changed from null to 5iTPhX_-RtWU5JydJcfOcA
+2026-05-12 14:37:30 [kafka-producer-network-thread | producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Resetting the last seen epoch of partition solution.created-1 to 0 since the associated topicId changed from null to 5iTPhX_-RtWU5JydJcfOcA
+2026-05-12 14:37:30 [kafka-producer-network-thread | producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Resetting the last seen epoch of partition solution.created-2 to 0 since the associated topicId changed from null to 5iTPhX_-RtWU5JydJcfOcA
+2026-05-12 14:38:07 [kafka-producer-network-thread | producer-2] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=producer-2] Resetting the last seen epoch of partition solution.submitted-0 to 0 since the associated topicId changed from null to 50bxXqORSCCb0bWzEICHWQ
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-2] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-2 unregistered
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-12 14:40:34 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

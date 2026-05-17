@@ -115,8 +115,19 @@ docker run --rm -p 8084:8084 solution-service:latest
 ```
 
 ## Kubernetes
-- Manifest: `k8s/solution-service.yaml`
-- Service: `solution-service`
+- Manifest: `k8s/solution-service.yaml` (part of `k8s/services.yaml`)
+- Namespace: `ticketing-system`
+- Service DNS (intra-cluster): `solution-service:8084`
+- Access via ingress: `http://ticketing.local/api/solutions/**`
+
+```bash
+# View logs (shows Kafka publish events for solution.approved)
+./services.sh k8s-logs solution-service
+# or: kubectl logs -n ticketing-system deployment/solution-service -f
+
+# Restart the pod
+kubectl rollout restart deployment/solution-service -n ticketing-system
+```
 
 ---
 
