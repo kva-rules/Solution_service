@@ -20,6 +20,8 @@ public class SolutionResponseDTO {
     private String ticketId;
     private String title;
     private String solutionContent;
+    private String codeSnippet;
+    private String codeLanguage;
     private UUID createdBy;
     private Status status;
     private Integer currentVersion;

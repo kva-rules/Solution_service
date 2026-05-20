@@ -36,6 +36,12 @@ public class Solution {
     @Column(name = "solution_content", columnDefinition = "TEXT", nullable = false)
     private String solutionContent;
 
+    @Column(name = "code_snippet", columnDefinition = "TEXT")
+    private String codeSnippet;
+
+    @Column(name = "code_language", length = 50)
+    private String codeLanguage;
+
     @Column(name = "created_by", nullable = false)
     private UUID createdBy;
 

@@ -52,6 +52,8 @@ public class SolutionServiceImpl implements SolutionService {
                 .ticketId(request.getTicketId())
                 .title(request.getTitle())
                 .solutionContent(request.getSolutionContent())
+                .codeSnippet(request.getCodeSnippet())
+                .codeLanguage(request.getCodeLanguage())
                 .createdBy(userId)
                 .status(Status.DRAFT)
                 .currentVersion(1)

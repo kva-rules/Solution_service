@@ -24,4 +24,8 @@ public class SolutionRequestDTO {
     private String articleTitle;
 
     private String articleContent;
+
+    private String codeSnippet;
+
+    private String codeLanguage;
 }

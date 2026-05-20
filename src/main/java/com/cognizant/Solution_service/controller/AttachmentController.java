@@ -14,9 +14,11 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.UUID;
@@ -30,10 +32,30 @@ public class AttachmentController {
 
     private final AttachmentService attachmentService;
 
-    @PostMapping
-    @PreAuthorize("hasAnyRole('ENGINEER', 'MANAGER', 'ADMIN')")
+    @PostMapping("/upload")
+    @PreAuthorize("hasAnyRole('USER', 'ENGINEER', 'MANAGER', 'ADMIN')")
     @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Add an attachment", description = "Adds a file attachment to a solution")
+    @Operation(summary = "Upload a file attachment", description = "Uploads a file (image, PDF, text) and attaches it to a solution. Max 5 MB.")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "File uploaded"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid file type or size"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Solution not found")
+    })
+    public ResponseEntity<ApiResponse<AttachmentResponseDTO>> uploadFile(
+            @Parameter(description = "Solution UUID") @PathVariable UUID solutionId,
+            @RequestParam("file") MultipartFile file,
+            @CurrentUser UUID userId) {
+        log.info("File upload request for solution: {}", solutionId);
+        AttachmentResponseDTO response = attachmentService.uploadFile(solutionId, file, userId);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("File uploaded successfully", response));
+    }
+
+    @PostMapping
+    @PreAuthorize("hasAnyRole('USER', 'ENGINEER', 'MANAGER', 'ADMIN')")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Add an attachment by URL", description = "Adds a file attachment to a solution by URL")
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "Attachment added"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request"),
@@ -68,7 +90,7 @@ public class AttachmentController {
     }
 
     @DeleteMapping("/{attachmentId}")
-    @PreAuthorize("hasAnyRole('ENGINEER', 'MANAGER', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('USER', 'ENGINEER', 'MANAGER', 'ADMIN')")
     @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Delete an attachment", description = "Deletes an attachment from the solution")
     @ApiResponses({
